@@ -40,7 +40,7 @@ function chrome(){
 /* ---------- pages ---------- */
 function home(){
   app.innerHTML=`<section class="hero"><p class="eyebrow">Interactive methods lab</p><h1>Prepare to Compare</h1>
-  <p class="lead">Live one day of the study exactly as a participant did: the same instruction, the same five signals, the same questions. Then see why each design decision was made.</p>
+  <p class="lead">Live one day of the study exactly as a participant did: the same instruction, the same five signals, the same questions. Then see why each design decision was made. By Ezzat Bachour & Charlotte Densch</p>
   <p class="cite">Diel, Hofmann, Grelle, Boecker &amp; Friese (2025). <i>Personality and Social Psychology Bulletin, 51</i>(9), 1523–1537. <a href="https://doi.org/10.1177/01461672231219378" target="_blank" rel="noopener">doi.org/10.1177/01461672231219378</a> · <a href="https://osf.io/djs3q/" target="_blank" rel="noopener">OSF materials</a></p></section>
   <section class="stats"><div><b>349</b><span>participants</span></div><div><b>6</b><span>days</span></div><div><b>5 + 1</b><span>signals per day</span></div><div><b>8,140</b><span>reported comparisons</span></div></section>
   <section class="card"><h2>1 · Enter your condition</h2><p class="muted">Participants did not choose their condition; here you do, so you can experience all three.</p>
