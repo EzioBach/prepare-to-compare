@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prepare to Compare · Interactive study simulator</title>
-<meta name="description" content="Experience the Diel et al. (2025) social comparison intervention study: instructions, signals, items and results, with learning notes for every item.">
+<meta name="description" content="Experience the Diel et al. (2025) social comparison intervention study: instructions, signals, items and results, with learning notes for every item. By Ezzat Bachour and Charlotte Densch.">
+<meta name="author" content="Ezzat Bachour, Charlotte Densch">
 <meta name="theme-color" content="#0f2a43">
 <style>
 :root{--ink:#14212b;--mut:#5b6b78;--bg:#f5f7fa;--card:#fff;--line:#dfe5ec;--navy:#0f2a43;--teal:#0f8b8d;--teal2:#0a6c6e;--amber:#e8a33d;--red:#b3392f;--green:#1d7a46;--r:14px}
@@ -19,6 +20,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}nav a{color:#cfe0ee;text-decorati
 nav a:hover{background:rgba(255,255,255,.1)}nav a.on{background:var(--teal);color:#fff}
 .tools{display:flex;gap:14px;align-items:center;font-size:.85rem;color:#cfe0ee}.tools label{display:flex;gap:6px;align-items:center;cursor:pointer}
 .tools select{background:#173a59;color:#fff;border:1px solid #2c5b83;border-radius:8px;padding:3px 6px}
+.byline{background:#fff;border-bottom:1px solid var(--line);color:var(--mut);font-size:.95rem}.byline .wrap{padding:9px 20px}.byline b{color:var(--navy);font-size:1.02rem}.byline .by{text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;font-weight:700;color:var(--teal2);margin-right:6px}.byline .sep{margin:0 8px;color:#b9c4cf}
 main{padding:28px 0 60px}
 .hero{background:linear-gradient(135deg,var(--navy),#14486b 60%,var(--teal2));color:#fff;border-radius:20px;padding:44px 36px;margin-bottom:20px}
 .hero h1{font-size:clamp(2rem,5vw,3.1rem);margin:.1em 0;line-height:1.1}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;color:#7fd6d8;margin:0 0 4px;font-weight:700}
@@ -57,10 +59,10 @@ details.note{margin-top:10px;background:#f1f6fa;border-radius:10px;padding:8px 1
 .day.baseline{background:#eef1f4}.day.upward{background:#fff1e0;border-color:#f0c58a}.day.downward{background:#e3f4ee;border-color:#9bd3bd}
 .timeline{list-style:none;margin:10px 0;padding:0 0 0 22px;border-left:3px solid var(--teal)}.timeline li{margin:0 0 14px;position:relative}.timeline li:before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--teal)}.timeline b{display:block}.timeline span{color:var(--mut)}
 .facts{padding-left:20px}.fb{padding:8px 12px;border-radius:8px;margin:8px 0 0}.fb.ok{background:#e3f4ea;color:#14532d}.fb.bad{background:#fdeceb;color:#7f1d1d}.score{font-weight:700;font-size:1.1rem;color:var(--navy)}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;padding:22px 0 40px;background:#fff}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;padding:22px 0 40px;background:#fff}footer .credit{font-size:.95rem;color:var(--ink)}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.grid3,.codes{grid-template-columns:1fr}.days{grid-template-columns:repeat(3,1fr)}.counts{grid-template-columns:repeat(2,1fr)}.hero{padding:30px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{header.top,footer,.btn,.tools{display:none}body{background:#fff}.card{box-shadow:none}}
+@media print{header.top,.btn,.tools,#pv-fab,#pv-box{display:none}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -70,9 +72,11 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:.82rem;paddin
 <div class="tools"><label>Items <select id="lang" aria-label="Language of items"><option>EN</option><option>DE</option></select></label>
 <label><input type="checkbox" id="learn"> Learning notes</label><label><input type="checkbox" id="clock"> Time of day</label></div>
 </div></header>
+<div class="byline"><div class="wrap"><span class="by">by</span><b>Ezzat Bachour</b> &amp; <b>Charlotte Densch</b><span class="sep">|</span>Emotion and Motivation: From Feelings to Action · Leuphana University Lüneburg · Block 3</div></div>
 <main class="wrap" id="app" tabindex="-1"><noscript>This simulator needs JavaScript.</noscript></main>
-<footer><div class="wrap"><p><b>Educational simulator.</b> Not an official study tool and not affiliated with the authors. Items follow the study codebook (EN/DE); instruction texts are paraphrased; scale ranges follow the codebook and may differ from the article text. Original materials: <a href="https://osf.io/djs3q/" target="_blank" rel="noopener">osf.io/djs3q</a>. Source article: Diel, K., Hofmann, W., Grelle, S., Boecker, L., &amp; Friese, M. (2025), <i>Personality and Social Psychology Bulletin, 51</i>(9), 1523–1537. All answers stay in your browser (localStorage); nothing is sent to a server.</p></div></footer>
+<footer><div class="wrap"><p class="credit"><b>by: Ezzat Bachour &amp; Charlotte Densch</b></p><p><b>Educational simulator.</b> Not an official study tool and not affiliated with the authors of the article. Items follow the study codebook (EN/DE); instruction texts are paraphrased; scale ranges follow the codebook and may differ from the article text. Original materials: <a href="https://osf.io/djs3q/" target="_blank" rel="noopener">osf.io/djs3q</a>. Source article: Diel, K., Hofmann, W., Grelle, S., Boecker, L., &amp; Friese, M. (2025), <i>Personality and Social Psychology Bulletin, 51</i>(9), 1523–1537. All answers stay in your browser (localStorage); nothing is sent to a server.</p></div></footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="preview.js"></script>
 </body>
 </html>
