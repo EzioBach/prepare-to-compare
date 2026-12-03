@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Prepare to Compare - Talk mode</title>
+<style>
+:root{--ink:#17323c;--navy:#0d3b4c;--teal:#168c91;--blue:#4c83a6;--coral:#e77762;--bg:#f4f8f8;--line:#dfe8e9}
+*{box-sizing:border-box}body{margin:0;font:20px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 28px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.br{font-weight:700}.br b{color:#7fd6d8}.by{font-size:18px}.by b{color:#7fd6d8}
+#dots{display:flex;gap:6px;flex-wrap:wrap}#dots button{border:0;border-radius:99px;padding:5px 12px;background:#174e60;color:#cfe0ee;font:600 14px system-ui;cursor:pointer}#dots button.on{background:var(--teal);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:28px 28px 110px;min-height:calc(100vh - 150px)}
+h1{font-size:clamp(40px,7vw,86px);line-height:1.02;margin:.1em 0}h2{font-size:clamp(28px,4vw,50px);margin:.1em 0 .4em}
+.big{font-size:clamp(24px,3.4vw,44px);font-weight:700;line-height:1.2}.eye{text-transform:uppercase;letter-spacing:.14em;font-size:14px;color:var(--teal);font-weight:700;margin:0}.mut{color:#587079}
+.by2{font-size:clamp(24px,3vw,38px);margin:.6em 0 .2em}.by2 b{color:var(--teal)}
+.card{background:#fff;border-radius:18px;padding:22px 26px;border:1px solid var(--line);margin:12px 0}.card.dark{background:var(--navy);color:#fff;border:0}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.day{border-radius:14px;padding:16px 8px;text-align:center;font-weight:700;background:#dfe8e9}.day small{display:block;font-weight:400}.day.u{background:var(--blue);color:#fff}.day.d{background:var(--teal);color:#fff}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 22px;font:700 18px system-ui;cursor:pointer;text-decoration:none;margin:10px 10px 0 0}.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.spec{display:flex;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,#dbe8f1,#fff,#dceeed);font-weight:700}
+.pick{cursor:pointer;text-align:left;font:inherit;color:#fff;border:0;border-radius:18px;padding:26px}.pick.a{background:var(--blue)}.pick.b{background:var(--teal)}
+fieldset.it{border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:10px 16px;background:#fff}fieldset.it legend{font-weight:700;padding:0 6px}
+.pl{position:relative;cursor:pointer;margin-right:6px}.pl input{position:absolute;opacity:0}.pl span{display:inline-block;min-width:46px;text-align:center;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff}.pl input:checked+span{background:var(--teal);color:#fff;border-color:var(--teal)}.pl input:focus-visible+span{outline:3px solid #e8a33d}
+.bar{height:22px;border-radius:99px;background:var(--teal);margin:4px 0 12px}.bar.u{background:var(--blue)}.rowl{display:flex;justify-content:space-between;font-weight:600}
+.err{color:#b3392f;font-weight:700;min-height:1.3em}.follow{font-weight:700;color:var(--coral)}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 28px;z-index:6}footer button,footer a{font:700 16px system-ui;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:10px;padding:8px 16px;cursor:pointer;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #e8a33d;outline-offset:2px}
+@media(max-width:800px){.g2,.g3{grid-template-columns:1fr}.g6{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class='br'>Prepare to <b>Compare</b> · Talk mode</div><nav id='dots' aria-label='Sections'></nav><div class='by'>by: <b>Ezzat Bachour</b> &amp; <b>Charlotte Densch</b></div></header>
+<main id='stage' tabindex='-1'></main>
+<footer><button id='prev' type='button'>← Back</button><span id='meta' class='mut'></span><a href='index.html#/'>Open simulator</a><button id='next' type='button'>Next →</button></footer>
+<script>
+(function(){
+var D=document,st=D.getElementById('stage'),LS=window.localStorage;
+var STAT=['I like to compare myself to others.','In daily life I am good at comparing myself to a realistic standard.','I have days where I feel like I am doing worse than everyone around me.','I feel like social media makes me engage in comparisons more than real life.','I have a lasting feeling of superiority and pride when I compare myself to others doing worse than me.','I am more affected by comparing myself to students at Leuphana than to students from other universities.'];
+var ITEMS=['I am motivated to improve','I think I can rest','I am in a good mood','I feel proud of myself','I feel confident about myself'];
+var NM=['Title','Opener','Hook','Gut check','Theory','Gap','Design','Sample'];
+var MIN=[0.25,3,1.25,3,1.5,1.5,2,1.5];
+var S={s:0,q:0,g:null,step:0,err:''};
+function h(a){return a}
+var R=[];
+R[0]=function(){return "<p class='eye'>Diel, Hofmann, Grelle, Boecker &amp; Friese (2025)</p><h1>Prepare to Compare</h1><p class='big'>Upward vs. downward social comparison and goal pursuit in daily life</p><p class='by2'>by: <b>Ezzat Bachour</b> &amp; <b>Charlotte Densch</b></p><p class='mut'>Advanced Topics in General Psychology II · Leuphana University · 4 Dec 2026</p>"};
+R[1]=function(){var q=S.q,last=q===STAT.length-1;return "<p class='eye'>Opening · about 3 min</p><h2>Left or right?</h2><div class='card big'>"+STAT[q]+"</div><div class='spec'><span>◀ LEFT: strongly disagree</span><span>strongly agree: RIGHT ▶</span></div><p>Walk to the side that fits you. Look around the room.</p>"+(q===3?"<p class='follow'>Follow-up: in what situations do you compare yourself to others in your mind? (while studying, working out, ...)</p>":"")+"<button class='btn' data-a='nq'>"+(last?'Done: sit down and continue':'Next statement ('+(q+1)+'/'+STAT.length+')')+"</button>"};
+R[2]=function(){return "<p class='eye'>Hook · about 1 min</p><h2>Why do we love a relatable influencer, and drop them once they get rich?</h2><div class='grid g3'><div class='card'><b>PRIDE</b><br>Williams &amp; DeSteno</div><div class='card'><b>ROLE MODELS</b><br>Lockwood &amp; Kunda</div><div class='card dark'><b>COMPARE: UP OR DOWN?</b><br>Today</div></div><p class='big'>Same person. Different direction. Different feeling.</p>"};
+R[3]=function(){
+if(S.step===0)return "<p class='eye'>Gut check · about 3 min</p><h2>Try the intervention</h2><p>Left half of the room = Group A, right half = Group B. Pick your group, read the instruction, rate 5 statements.</p><div class='grid g2'><button class='pick a' data-a='g' data-g='A'><b class='big'>Group A</b><br>an influencer slightly AHEAD of you</button><button class='pick b' data-a='g' data-g='B'><b class='big'>Group B</b><br>an influencer slightly BEHIND you</button></div>";
+var up=S.g==='A';
+if(S.step===1){var f='';for(var i=0;i<ITEMS.length;i++){f+="<fieldset class='it'><legend>"+ITEMS[i]+"</legend>";for(var v=1;v<=7;v++)f+="<label class='pl'><input type='radio' name='i"+i+"' value='"+v+"'><span>"+v+"</span></label>";f+="</fieldset>"}
+return "<p class='eye'>Group "+S.g+" · "+(up?'UPWARD':'DOWNWARD')+"</p><div class='card dark big'>Think of an influencer who is doing a little "+(up?'better':'worse')+" than you in one area (for example nutrition, school, kindness, sport).</div><p>Rate 1 (not at all) to 7 (absolutely):</p>"+f+"<p class='err'>"+S.err+"</p><button class='btn' data-a='sub'>See my result</button>"}
+var a=S.ans,b='';for(var j=0;j<ITEMS.length;j++)b+="<div class='rowl'><span>"+ITEMS[j]+"</span><span>"+a[j]+" / 7</span></div><div class='bar "+(up?'u':'')+"' style='width:"+(a[j]/7*100)+"%'></div>";
+return "<p class='eye'>Your result · Group "+S.g+"</p><h2>What you just did</h2><div class='card'>"+b+"</div><div class='card dark'>"+(up?'The paper predicts that upward days bring more pushing and effort, a bit more negative feeling and lower self-esteem.':'The paper predicts that downward days bring more coasting, better mood, more pride and higher self-esteem.')+" Compare with the room on the results screen. Charlotte shows the real findings later.</div><button class='btn ghost' data-a='again'>Run again as the other group</button>"};
+R[4]=function(){return "<p class='eye'>Theory · about 1.5 min</p><h2>Comparison changes emotion, then effort</h2><div class='grid g3'><div class='card'><b>SELF-EVALUATION</b><br>Where do I stand?</div><div class='card'><b>SELF-IMPROVEMENT</b><br>How can I improve?</div><div class='card'><b>SELF-ENHANCEMENT</b><br>How can I feel better?</div></div><div class='grid g2'><div class='card' style='background:#dbe8f1'><b>UPWARD</b> (moderately better)<br>negative affect ↑, self-esteem ↓ → <b>pushing + effort</b></div><div class='card' style='background:#dceeed'><b>DOWNWARD</b> (moderately worse)<br>positive affect ↑, self-esteem ↑ → <b>coasting</b></div></div><p class='follow'>Too far upward (out of reach): backfire, disengagement.</p>"};
+R[5]=function(){return "<p class='eye'>Gap and hypotheses · about 1.5 min</p><h2>The missing experiment</h2><p class='big'>REAL LIFE. BOTH DIRECTIONS. A BASELINE.</p><p>Mahler et al. (2010) tested one domain (sun protection). Here: 21 everyday goal domains, both directions, plus a baseline.</p><div class='grid g2'><div class='card'><b style='color:#4c83a6'>UPWARD DAYS</b><br>↑ pushing ↑ effort<br>↑ negative affect ↑ guilt<br>↓ self-esteem</div><div class='card'><b style='color:#168c91'>DOWNWARD DAYS</b><br>↑ coasting<br>↑ positive affect ↑ pride<br>↑ self-esteem</div></div><p class='mut'>Preregistered; predicted for the daily signal and the end-of-day summary.</p>"};
+R[6]=function(){return "<p class='eye'>Design · about 2 min</p><h2>Six days embedded in daily life</h2><div class='grid g6'><div class='day'>DAY 1<small>baseline</small></div><div class='day'>DAY 2<small>baseline</small></div><div class='day u'>DAY 3<small>upward*</small></div><div class='day u'>DAY 4<small>upward*</small></div><div class='day d'>DAY 5<small>downward*</small></div><div class='day d'>DAY 6<small>downward*</small></div></div><p class='mut'>*Order of the two blocks counterbalanced (49.5% upward first).</p><div class='card big'>Morning instruction: compare with people who are a little better / a little worse than you.</div><p>5 reports per day (10:00 to 20:00) plus an end-of-day summary (about 20:30).</p><a class='btn' href='index.html#/run'>Open the study simulator</a><a class='btn ghost' href='index.html#/design'>Design map</a><p class='mut'>Tip: click Preview, password LEA, choose Day 3, Morning instruction, Jump there.</p>"};
+R[7]=function(){return "<p class='eye'>Sample and check · about 1.5 min</p><h2>349 people, 8,140 comparisons</h2><div class='grid g3'><div class='card'><b class='big'>18–66</b><br>years</div><div class='card'><b class='big'>76%</b><br>female</div><div class='card'><b class='big'>64%</b><br>students</div></div><div class='card'><b>Did people compare as told?</b> Yes.<div class='rowl'><span>Upward instruction</span><span>b = +0.96</span></div><div class='bar u' style='width:52%'></div><div class='rowl'><span>Downward instruction</span><span>b = −1.84</span></div><div class='bar' style='width:100%'></div>Both stayed moderate; downward about twice as strong.</div><p class='big'>Now: what did it do to motivation and mood? → Charlotte</p><a class='btn ghost' href='index.html#/data'>Results page</a>"};
+function dots(){var s='';for(var i=0;i<NM.length;i++)s+="<button type='button' data-a='go' data-n='"+i+"' class='"+(i===S.s?'on':'')+"'>"+NM[i]+"</button>";D.getElementById('dots').innerHTML=s}
+function draw(){st.innerHTML=R[S.s]();dots();var t=0;for(var i=0;i<=S.s;i++)t+=MIN[i];D.getElementById('meta').textContent='Section '+(S.s+1)+'/'+NM.length+' · target '+MIN[S.s]+' min · running '+t+' min';D.getElementById('prev').disabled=S.s===0;D.getElementById('next').disabled=S.s===NM.length-1;try{history.replaceState(null,'','#s'+S.s)}catch(e){}}
+function go(n){if(n<0||n>=NM.length)return;S.s=n;S.err='';draw();window.scrollTo(0,0)}
+st.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a');
+if(a==='nq'){if(S.q<STAT.length-1){S.q++;draw()}else go(2)}
+else if(a==='g'){S.g=b.getAttribute('data-g');S.step=1;draw()}
+else if(a==='sub'){var ans=[];for(var i=0;i<ITEMS.length;i++){var c=st.querySelector("input[name='i"+i+"']:checked");if(!c){S.err='Please answer all five statements.';draw();return}ans.push(+c.value)}S.ans=ans;S.step=2;S.err='';try{var L=JSON.parse(LS.getItem('ptc_gut')||'[]');L.push({g:S.g,a:ans});LS.setItem('ptc_gut',JSON.stringify(L))}catch(x){}draw()}
+else if(a==='again'){S.g=S.g==='A'?'B':'A';S.step=1;draw()}});
+D.getElementById('dots').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b)go(+b.getAttribute('data-n'))});
+D.getElementById('prev').onclick=function(){go(S.s-1)};D.getElementById('next').onclick=function(){go(S.s+1)};
+D.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(S.s+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(S.s-1)});
+var m=/^#s(\d)$/.exec(location.hash);if(m&&+m[1]<NM.length)S.s=+m[1];draw();
+})();
+</script>
+</body>
+</html>
