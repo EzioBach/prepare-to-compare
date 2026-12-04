@@ -56,9 +56,9 @@ function panel(){
 }
 function demo(){
  var s=7,r=function(){s=(s*16807)%2147483647;return s/2147483647};
- var base={pushing:4,coasting:3.4,disengagement:2.2,effort:3.6,selfesteem:0,posaffect:3,negaffect:2.2,pride:2.4,guilt:1.8};
+ var base={pushing:4,coasting:3.4,disengagement:2.2,effort:3.6,selfesteem:4,posaffect:4,negaffect:3,pride:3.2,guilt:2.5};
  var eff={pushing:[0.11,-0.15],coasting:[-0.61,0.42],disengagement:[-0.12,-0.62],effort:[0.3,0.06],selfesteem:[-0.32,0.71],posaffect:[-0.35,0.53],negaffect:[0.08,-0.8],pride:[-0.57,0.31],guilt:[-0.13,-0.38]};
- var rg={pushing:[1,7],coasting:[1,7],disengagement:[1,7],effort:[1,6],selfesteem:[-3,3],posaffect:[1,5],negaffect:[1,5],pride:[1,5],guilt:[1,5]};
+ var rg={pushing:[1,7],coasting:[1,7],disengagement:[1,7],effort:[1,6],selfesteem:[1,7],posaffect:[1,7],negaffect:[1,7],pride:[1,7],guilt:[1,7]};
  var times=['10:00','12:30','15:00','17:30','20:00'],rec=[],ev=[];
  [1,2,3].forEach(function(c){
   for(var p=0;p<8;p++){
